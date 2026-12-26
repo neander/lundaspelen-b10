@@ -1,7 +1,7 @@
 /* Lundaspelen B10 scout – service worker
    Cache-first för appskalet så att appen fungerar offline i hallarna.
    Bumpa CACHE när index.html ändras. */
-const CACHE = 'lsp-b10-164a313a35';
+const CACHE = 'lsp-b10-5e8429eb01';
 const ASSETS = [
   './',
   './index.html',
