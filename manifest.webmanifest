@@ -1,0 +1,22 @@
+{
+  "name": "Lundaspelen B10 – Sävehof scout",
+  "short_name": "LSP scout",
+  "description": "Motståndarscout för Sävehof VU1 & VU2 i Lundaspelen, Pojkar 10. Bygger på resultat från 2025 och årets spelschema.",
+  "lang": "sv",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/lundaspelen-b10/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f2eee7",
+  "theme_color": "#c3302a",
+  "categories": ["sports", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
