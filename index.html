@@ -344,16 +344,22 @@ function viewMatch(){
 function viewOpp(){
   const opps = ourOpponents();
   const mine = D.games.filter(x => x.homeId === ourTeam().id || x.awayId === ourTeam().id);
-  const extra = (state.focus && T[state.focus] && !opps.some(t => t.id === state.focus)) ? T[state.focus] : null;
   const order = mine.map(x => x.homeId === ourTeam().id ? x.awayId : x.homeId);
   opps.sort((a,b) => {
     const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
-  return `<div class="sectionhead"><h2>Motståndare i ${esc(ourTeam().group)}</h2><div class="rule"></div></div>
-    <p class="note" style="margin:0 0 12px">Sorterade i mötesordning. Siffrorna är från Lundaspelen 2025, samma årskull (Pojkar 9).</p>
-    ${extra ? `<div class="sectionhead"><h2>Valt lag (utanför vår grupp)</h2><div class="rule"></div></div>${oppCard(extra)}<div class="sectionhead"><h2>Våra motståndare</h2><div class="rule"></div></div>` : ''}
-    ${opps.map(oppCard).join('')}`;
+  const extra = (state.focus && T[state.focus] && T[state.focus].group !== ourTeam().group) ? T[state.focus] : null;
+  const head = `<div class="sectionhead"><h2>Motståndare i ${esc(ourTeam().group)}</h2><div class="rule"></div></div>`;
+  const intro = '<p class="note" style="margin:0 0 12px">Sorterade i mötesordning. Siffrorna är från Lundaspelen 2025, samma årskull (Pojkar 9).</p>';
+
+  if (extra) {
+    return `<div class="sectionhead"><h2>Valt lag</h2><div class="rule"></div></div>
+      ${oppCard(extra)}
+      <p class="note" style="margin:2px 0 0">Laget spelar i ${esc(extra.group)} och ingår inte i ${esc(state.team)}:s grupp.</p>
+      ${head}${intro}${opps.map(oppCard).join('')}`;
+  }
+  return head + intro + opps.map(oppCard).join('');
 }
 
 function hotList(){
@@ -426,7 +432,8 @@ function render(){
 }
 
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-  state.team = b.dataset.team; localStorage.setItem('lsTeam', state.team); render(); window.scrollTo({top:0});
+  state.team = b.dataset.team; state.focus = null;
+  localStorage.setItem('lsTeam', state.team); render(); window.scrollTo({top:0});
 }));
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   state.view = b.dataset.view; render(); window.scrollTo({top:0, behavior:'smooth'});
