@@ -85,6 +85,8 @@
   .game .badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--chip);
     color:var(--muted);white-space:nowrap}
   .game.ours-tag .badge{background:var(--chip);color:var(--muted);font-weight:700}
+  .game .badge.win{background:color-mix(in oklab,var(--win) 20%, var(--chip));color:var(--win);font-weight:800}
+  .game .badge.loss{background:color-mix(in oklab,var(--loss) 16%, var(--chip));color:var(--loss);font-weight:800}
 
   /* opponent card */
   .opp{margin-bottom:12px;overflow:hidden}
@@ -372,7 +374,7 @@ function viewMatch(){
         <div class="t num">${hm(x.start)}</div>
         <div><div class="opp">${esc(o.name)}</div>
           <div class="sub">${esc(x.arena)}${od ? ' · '+D_YEAR(o)+': styrka '+od.strength : ''}</div></div>
-        <div class="badge">${x.finished ? x.hg+'–'+x.ag : (x.homeId === ourTeam().id ? 'H' : 'B')}</div>
+        <div class="badge${x.finished ? ((( x.homeId === ourTeam().id ? x.hg : x.ag) > (x.homeId === ourTeam().id ? x.ag : x.hg)) ? ' win' : ' loss') : ''}">${x.finished ? ((x.homeId === ourTeam().id ? x.hg : x.ag) + '–' + (x.homeId === ourTeam().id ? x.ag : x.hg)) : (x.homeId === ourTeam().id ? 'H' : 'B')}</div>
       </div>`;
     }).join('')}</div>`).join('')}
 
@@ -430,7 +432,8 @@ function hotList(){
     if (!d || !d.statsOk || !d.goals) return;
     d.players.forEach(p => {
       const pm = p.m ? p.g / p.m : 0;
-      if (p.nr26 != null && p.m >= 2 && p.g > 0) all.push({p, t, pm, share: p.g / d.goals});
+      const floor = (t.cur === d) ? 1 : 2;
+      if (p.nr26 != null && p.m >= floor && p.g > 0) all.push({p, t, pm, share: p.g / d.goals});
     });
   });
   all.sort((a,b) => (b.pm - a.pm) || (b.p.g - a.p.g));
