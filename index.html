@@ -341,7 +341,7 @@ function viewMatch(){
   const g = T[D.ours[state.team].id].group;
   const mine = D.games.filter(x => x.homeId === ourTeam().id || x.awayId === ourTeam().id);
   const now = Date.now();
-  const next = mine.find(x => dt(x.start).getTime() + 3600e3 > now) || mine[mine.length-1];
+  const next = mine.find(x => !x.finished) || mine[mine.length-1];
   const opp = tk(next.homeId === ourTeam().id ? next.awayId : next.homeId);
   const live = now > dt(next.start).getTime() && now < dt(next.start).getTime() + 3600e3;
 
